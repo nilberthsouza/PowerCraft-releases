@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Como criar um projeto e montar seu primeiro diagrama unifilar | PowerCraft</title>
+<meta name="description" content="Um sistema pequeno, da concessionária ao motor.">
+<style>
+  :root { --bg:#fff; --fg:#1c1f23; --muted:#5b626b; --line:#dfe2e6; --soft:#f5f6f8; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#14161a; --fg:#e8eaed; --muted:#a2a9b3; --line:#2c3038; --soft:#1c1f25; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:17px/1.65 system-ui, "Segoe UI", sans-serif; }
+  main { max-width:780px; margin:0 auto; padding:24px 24px 64px; }
+  nav { display:flex; gap:20px; padding-bottom:32px; font-size:.95rem; }
+  h1 { font-size:2rem; line-height:1.2; margin:0 0 12px; }
+  h2 { font-size:1.25rem; margin:40px 0 12px; }
+  a { color:inherit; text-underline-offset:3px; }
+  .muted { color:var(--muted); }
+  li { margin-bottom:6px; }
+  figure { margin:24px 0; }
+  figure img { display:block; max-width:100%; height:auto; border:1px solid var(--line); border-radius:6px; }
+  figcaption { color:var(--muted); font-size:.92rem; margin-top:8px; }
+  table { border-collapse:collapse; width:100%; font-size:.95rem; }
+  th, td { border-bottom:1px solid var(--line); text-align:left; padding:8px 12px 8px 0; vertical-align:top; }
+  code { font-family:ui-monospace, Consolas, monospace; font-size:.9em; background:var(--soft); padding:1px 5px; border-radius:4px; overflow-wrap:anywhere; }
+  .list { list-style:none; padding:0; }
+  .list li { border-top:1px solid var(--line); padding:18px 0; margin:0; }
+  .list a { font-weight:600; }
+  .next { border-top:1px solid var(--line); margin-top:48px; padding-top:20px; }
+</style>
+</head>
+<body>
+<main>
+<nav><a href="../">PowerCraft</a><a href="./">Blog</a></nav>
+<h1>Como criar um projeto e montar seu primeiro diagrama unifilar</h1><p class="muted">Um sistema pequeno, da concessionária ao motor. Versão Alfa 2.</p><p>Este é o sistema de exemplo usado nos próximos posts: concessionária, barra, transformador, barra, relé, disjuntor, cabo, barra, motor e carga.</p><h2>Criar o projeto</h2><ol><li><b>Project &gt; New...</b></li><li>Preencha <b>Folder</b> e <b>Project</b>. No Windows, o botão <b>Browse...</b> escolhe a pasta.</li><li>Clique em <b>Save</b>.</li></ol><figure><img src="../img/novo-projeto.png" width="800" height="320" loading="lazy" alt="Janela New Project"><figcaption>Janela New Project</figcaption></figure><ol><li><b>Document &gt; One-Line...</b></li><li>Selecione <code>1Line001</code> e clique em <b>Open</b>.</li></ol><figure><img src="../img/one-line-dialogo.png" width="288" height="140" loading="lazy" alt="Escolha do unifilar"><figcaption>Escolha do unifilar</figcaption></figure><h2>Colocar os componentes</h2><p>A barra de cima tem um ícone por componente, e o nome aparece ao passar o mouse. Clique no ícone e depois no ponto do desenho onde o componente vai ficar. Coloque, de cima para baixo:</p><ol><li>New Utility</li><li>New Bus</li><li>New 2-Winding Transformer</li><li>New Bus</li><li>New Relay</li><li>New LV Breaker</li><li>New Cable</li><li>New Bus</li><li>New Induction Motor</li><li>New Non-Motor Load</li></ol><h2>Ligar</h2><p>Arraste de um terminal até outro, ou até uma barra. Componente sem ligação aparece em verde-oliva e fica preto quando ligado. Para ligar motor e carga na terceira barra, alargue a barra arrastando a ponta dela.</p><p>O cabo vai entre o disjuntor e a terceira barra. Dois dispositivos de proteção sozinhos não ligam duas barras, e o programa recusa essa ligação com o código <code>PWC-CON-001</code>.</p><figure><img src="../img/unifilar.png" width="1000" height="688" loading="lazy" alt="O unifilar completo"><figcaption>O unifilar completo</figcaption></figure><p>Com o desenho ativo, <b>Ctrl+S</b> salva o unifilar.</p><p class="next">Próximo: <a href="dados.html">Como preencher os dados dos componentes no Component Editor</a></p>
+</main>
+</body>
+</html>

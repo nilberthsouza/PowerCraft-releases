@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Como rodar um Load Flow e ler o relatório | PowerCraft</title>
+<meta name="description" content="Tensão em cada barra, fluxo em cada ramo e perdas.">
+<style>
+  :root { --bg:#fff; --fg:#1c1f23; --muted:#5b626b; --line:#dfe2e6; --soft:#f5f6f8; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#14161a; --fg:#e8eaed; --muted:#a2a9b3; --line:#2c3038; --soft:#1c1f25; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:17px/1.65 system-ui, "Segoe UI", sans-serif; }
+  main { max-width:780px; margin:0 auto; padding:24px 24px 64px; }
+  nav { display:flex; gap:20px; padding-bottom:32px; font-size:.95rem; }
+  h1 { font-size:2rem; line-height:1.2; margin:0 0 12px; }
+  h2 { font-size:1.25rem; margin:40px 0 12px; }
+  a { color:inherit; text-underline-offset:3px; }
+  .muted { color:var(--muted); }
+  li { margin-bottom:6px; }
+  figure { margin:24px 0; }
+  figure img { display:block; max-width:100%; height:auto; border:1px solid var(--line); border-radius:6px; }
+  figcaption { color:var(--muted); font-size:.92rem; margin-top:8px; }
+  table { border-collapse:collapse; width:100%; font-size:.95rem; }
+  th, td { border-bottom:1px solid var(--line); text-align:left; padding:8px 12px 8px 0; vertical-align:top; }
+  code { font-family:ui-monospace, Consolas, monospace; font-size:.9em; background:var(--soft); padding:1px 5px; border-radius:4px; overflow-wrap:anywhere; }
+  .list { list-style:none; padding:0; }
+  .list li { border-top:1px solid var(--line); padding:18px 0; margin:0; }
+  .list a { font-weight:600; }
+  .next { border-top:1px solid var(--line); margin-top:48px; padding-top:20px; }
+</style>
+</head>
+<body>
+<main>
+<nav><a href="../">PowerCraft</a><a href="./">Blog</a></nav>
+<h1>Como rodar um Load Flow e ler o relatório</h1><p class="muted">Tensão em cada barra, fluxo em cada ramo e perdas. Versão Alfa 2.</p><ol><li><b>Run &gt; Balanced System Studies...</b></li><li>Marque <b>Load Flow</b>.</li><li>Clique em <b>Run</b>.</li></ol><figure><img src="../img/estudo.png" width="500" height="138" loading="lazy" alt="Balanced System Study Setup"><figcaption>Balanced System Study Setup</figcaption></figure><p>Se faltar algum dado, o programa lista o que falta nas mensagens do estudo. As linhas em vermelho impedem o cálculo. Os avisos de dados incompletos (<code>PWC-INP-001</code>) não impedem.</p><h2>O relatório</h2><figure><img src="../img/fluxo.png" width="361" height="199" loading="lazy" alt="Relatório lf.rpt, gravado na pasta do projeto"><figcaption>Relatório lf.rpt, gravado na pasta do projeto</figcaption></figure><h2>Barras</h2><p>Com os dados do exemplo:</p><table><tr><th>Barra</th><th>kV</th><th>V (pu)</th><th>Queda %</th></tr><tr><td>BUS-0001</td><td>13.8</td><td>1.0000</td><td>0.00</td></tr><tr><td>BUS-0002</td><td>0.48</td><td>0.9856</td><td>1.44</td></tr><tr><td>BUS-0003</td><td>0.48</td><td>0.9766</td><td>2.34</td></tr></table><p><b>V (pu)</b> é a tensão em relação à nominal da barra, e <b>Drop %</b> é a queda acumulada desde a concessionária. Um <code>$</code> marca barra ou ramo acima do limite de queda.</p><h2>Ramos e resumo</h2><p>Cada ramo mostra potência que entra e sai, corrente e perdas. No exemplo o cabo leva 616 A. O resumo fecha com 400,4 kW de carga, 405,5 kW de geração e 5,10 kW de perdas.</p><p>Os resultados do Alfa 2 ainda não foram validados contra casos de referência.</p><p class="next">Próximo: <a href="curva-rele.html">Como abrir e ajustar a curva de um relé no TCC</a></p>
+</main>
+</body>
+</html>

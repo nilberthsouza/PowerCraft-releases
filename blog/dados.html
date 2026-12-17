@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Como preencher os dados dos componentes no Component Editor | PowerCraft</title>
+<meta name="description" content="Os valores do exemplo, componente por componente.">
+<style>
+  :root { --bg:#fff; --fg:#1c1f23; --muted:#5b626b; --line:#dfe2e6; --soft:#f5f6f8; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#14161a; --fg:#e8eaed; --muted:#a2a9b3; --line:#2c3038; --soft:#1c1f25; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:17px/1.65 system-ui, "Segoe UI", sans-serif; }
+  main { max-width:780px; margin:0 auto; padding:24px 24px 64px; }
+  nav { display:flex; gap:20px; padding-bottom:32px; font-size:.95rem; }
+  h1 { font-size:2rem; line-height:1.2; margin:0 0 12px; }
+  h2 { font-size:1.25rem; margin:40px 0 12px; }
+  a { color:inherit; text-underline-offset:3px; }
+  .muted { color:var(--muted); }
+  li { margin-bottom:6px; }
+  figure { margin:24px 0; }
+  figure img { display:block; max-width:100%; height:auto; border:1px solid var(--line); border-radius:6px; }
+  figcaption { color:var(--muted); font-size:.92rem; margin-top:8px; }
+  table { border-collapse:collapse; width:100%; font-size:.95rem; }
+  th, td { border-bottom:1px solid var(--line); text-align:left; padding:8px 12px 8px 0; vertical-align:top; }
+  code { font-family:ui-monospace, Consolas, monospace; font-size:.9em; background:var(--soft); padding:1px 5px; border-radius:4px; overflow-wrap:anywhere; }
+  .list { list-style:none; padding:0; }
+  .list li { border-top:1px solid var(--line); padding:18px 0; margin:0; }
+  .list a { font-weight:600; }
+  .next { border-top:1px solid var(--line); margin-top:48px; padding-top:20px; }
+</style>
+</head>
+<body>
+<main>
+<nav><a href="../">PowerCraft</a><a href="./">Blog</a></nav>
+<h1>Como preencher os dados dos componentes no Component Editor</h1><p class="muted">Os valores do exemplo, componente por componente. Versão Alfa 2.</p><p>Dê duplo clique em um símbolo do unifilar para abrir o editor dele. A coluna da esquerda troca de componente e de subtela. Os valores abaixo são os do exemplo.</p><h2>Barras</h2><p>Preencha <b>Nominal Voltage (V)</b> nas três: 13800, 480 e 480. Sem isso o Load Flow não roda.</p><h2>Utility</h2><table><tr><th>Campo</th><th>Valor</th></tr><tr><td>3-Phase Contribution</td><td>500 MVA, R/X 0.125</td></tr><tr><td>Line-to-Ground Contribution</td><td>400 MVA, R/X 0.125</td></tr><tr><td>Base / Rated MVA</td><td>100</td></tr><tr><td>Base kV (L-L)</td><td>13.8</td></tr></table><figure><img src="../img/utility.png" width="800" height="312" loading="lazy" alt="Editor do Utility"><figcaption>Editor do Utility</figcaption></figure><h2>Transformador</h2><table><tr><th>Campo</th><th>Valor</th></tr><tr><td>Nominal kVA e Full Load kVA</td><td>1500</td></tr><tr><td>Connection (Primary)</td><td>Delta</td></tr><tr><td>Connection (Secondary)</td><td>WyeGround</td></tr><tr><td>Rated Voltage Primary e Secondary</td><td>13800 e 480</td></tr><tr><td>Positive e Zero %R, %X (subtela Transformer Impedance)</td><td>1.00 e 5.66</td></tr></table><figure><img src="../img/transformador.png" width="800" height="576" loading="lazy" alt="Dados do transformador"><figcaption>Dados do transformador</figcaption></figure><figure><img src="../img/transformador-z.png" width="800" height="445" loading="lazy" alt="Impedância do transformador"><figcaption>Impedância do transformador</figcaption></figure><h2>Cabo</h2><table><tr><th>Campo</th><th>Valor</th></tr><tr><td>Cable Size (mm2)</td><td>240</td></tr><tr><td>Length (m)</td><td>30</td></tr><tr><td>Positive R e X (subtela Impedance, ohms/1000 m)</td><td>0.098 e 0.092</td></tr><tr><td>Zero R e X</td><td>0.3 e 0.28</td></tr></table><figure><img src="../img/cabo-z.png" width="800" height="420" loading="lazy" alt="Impedância do cabo. A tela arredonda a sequência positiva para duas casas"><figcaption>Impedância do cabo. A tela arredonda a sequência positiva para duas casas</figcaption></figure><h2>Motor</h2><table><tr><th>Campo</th><th>Valor</th></tr><tr><td>Rated Voltage</td><td>480</td></tr><tr><td>Rated Size</td><td>200 HP</td></tr><tr><td>Power Factor</td><td>0.8 Lag</td></tr><tr><td>Efficiency</td><td>0.93</td></tr></table><figure><img src="../img/motor.png" width="800" height="492" loading="lazy" alt="Editor do motor de indução"><figcaption>Editor do motor de indução</figcaption></figure><h2>Carga</h2><table><tr><th>Campo</th><th>Valor</th></tr><tr><td>Rated Size</td><td>300 kVA</td></tr><tr><td>Power Factor</td><td>0.8 Lag</td></tr><tr><td>Rated Voltage (V)</td><td>480</td></tr></table><figure><img src="../img/carga.png" width="800" height="290" loading="lazy" alt="Editor da carga"><figcaption>Editor da carga</figcaption></figure><h2>Relé</h2><p>Na subtela <b>Protective Device</b> do relé, clique em <b>Select Device...</b> e escolha o relé <b>PROV Overcurrent Relay 50/51 IEEE Very Inverse</b>. A subtela <b>Settings</b> passa a mostrar os ajustes.</p><figure><img src="../img/ajustes.png" width="480" height="298" loading="lazy" alt="Ajustes do relé"><figcaption>Ajustes do relé</figcaption></figure><p>Os itens com <code>PROV</code> são dados provisórios, só para experimentar o programa. Não use em estudo real.</p><p><b>Ctrl+S</b> no editor salva o projeto. Na versão web o navegador também oferece uma cópia do projeto para baixar, e você pode fechar a caixa com <b>Cancel</b>.</p><p class="next">Próximo: <a href="load-flow.html">Como rodar um Load Flow e ler o relatório</a></p>
+</main>
+</body>
+</html>

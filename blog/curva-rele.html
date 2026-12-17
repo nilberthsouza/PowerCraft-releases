@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Como abrir e ajustar a curva de um relé no TCC | PowerCraft</title>
+<meta name="description" content="Do símbolo no unifilar à curva, e o ajuste com o mouse.">
+<style>
+  :root { --bg:#fff; --fg:#1c1f23; --muted:#5b626b; --line:#dfe2e6; --soft:#f5f6f8; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#14161a; --fg:#e8eaed; --muted:#a2a9b3; --line:#2c3038; --soft:#1c1f25; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:17px/1.65 system-ui, "Segoe UI", sans-serif; }
+  main { max-width:780px; margin:0 auto; padding:24px 24px 64px; }
+  nav { display:flex; gap:20px; padding-bottom:32px; font-size:.95rem; }
+  h1 { font-size:2rem; line-height:1.2; margin:0 0 12px; }
+  h2 { font-size:1.25rem; margin:40px 0 12px; }
+  a { color:inherit; text-underline-offset:3px; }
+  .muted { color:var(--muted); }
+  li { margin-bottom:6px; }
+  figure { margin:24px 0; }
+  figure img { display:block; max-width:100%; height:auto; border:1px solid var(--line); border-radius:6px; }
+  figcaption { color:var(--muted); font-size:.92rem; margin-top:8px; }
+  table { border-collapse:collapse; width:100%; font-size:.95rem; }
+  th, td { border-bottom:1px solid var(--line); text-align:left; padding:8px 12px 8px 0; vertical-align:top; }
+  code { font-family:ui-monospace, Consolas, monospace; font-size:.9em; background:var(--soft); padding:1px 5px; border-radius:4px; overflow-wrap:anywhere; }
+  .list { list-style:none; padding:0; }
+  .list li { border-top:1px solid var(--line); padding:18px 0; margin:0; }
+  .list a { font-weight:600; }
+  .next { border-top:1px solid var(--line); margin-top:48px; padding-top:20px; }
+</style>
+</head>
+<body>
+<main>
+<nav><a href="../">PowerCraft</a><a href="./">Blog</a></nav>
+<h1>Como abrir e ajustar a curva de um relé no TCC</h1><p class="muted">Do símbolo no unifilar à curva, e o ajuste com o mouse. Versão Alfa 2.</p><ol><li>No unifilar, clique no relé para selecionar. O botão direito não seleciona sozinho.</li><li>Botão direito &gt; <b>Go To/ Find</b> &gt; <b>Go To TCC Drawing...</b></li></ol><figure><img src="../img/menu-tcc.png" width="380" height="358" loading="lazy" alt="Caminho pelo botão direito"><figcaption>Caminho pelo botão direito</figcaption></figure><ol><li>Na janela TCC, escreva um nome, por exemplo <code>TCC1</code>, e clique em <b>New</b>.</li></ol><figure><img src="../img/tcc-nome.png" width="288" height="140" loading="lazy" alt="Nome do desenho TCC"><figcaption>Nome do desenho TCC</figcaption></figure><p>A curva mostra o tempo de atuação no eixo vertical e a corrente no horizontal, os dois em escala logarítmica. A linha <b>51</b> é a temporizada e a linha <b>50</b> é a instantânea. O rodapé informa a tensão de referência.</p><figure><img src="../img/tcc.png" width="1000" height="616" loading="lazy" alt="Curvas 50 e 51 do relé"><figcaption>Curvas 50 e 51 do relé</figcaption></figure><h2>Ajustar</h2><p>Arraste a curva 51 para os lados para mudar o pickup. O valor de <b>51 Pickup</b> na subtela Settings do relé muda junto. No exemplo, o pickup foi de 100 para cerca de 381 A.</p><p>Com o TCC ativo, <b>Ctrl+S</b> salva o desenho.</p><p class="next">Próximo: <a href="salvar-e-levar.html">Como salvar um projeto e levá-lo do Windows para a web</a></p>
+</main>
+</body>
+</html>

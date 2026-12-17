@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Como salvar um projeto e levá-lo do Windows para a web | PowerCraft</title>
+<meta name="description" content="O que cada Ctrl+S salva e o que vai no arquivo de exportação.">
+<style>
+  :root { --bg:#fff; --fg:#1c1f23; --muted:#5b626b; --line:#dfe2e6; --soft:#f5f6f8; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#14161a; --fg:#e8eaed; --muted:#a2a9b3; --line:#2c3038; --soft:#1c1f25; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:17px/1.65 system-ui, "Segoe UI", sans-serif; }
+  main { max-width:780px; margin:0 auto; padding:24px 24px 64px; }
+  nav { display:flex; gap:20px; padding-bottom:32px; font-size:.95rem; }
+  h1 { font-size:2rem; line-height:1.2; margin:0 0 12px; }
+  h2 { font-size:1.25rem; margin:40px 0 12px; }
+  a { color:inherit; text-underline-offset:3px; }
+  .muted { color:var(--muted); }
+  li { margin-bottom:6px; }
+  figure { margin:24px 0; }
+  figure img { display:block; max-width:100%; height:auto; border:1px solid var(--line); border-radius:6px; }
+  figcaption { color:var(--muted); font-size:.92rem; margin-top:8px; }
+  table { border-collapse:collapse; width:100%; font-size:.95rem; }
+  th, td { border-bottom:1px solid var(--line); text-align:left; padding:8px 12px 8px 0; vertical-align:top; }
+  code { font-family:ui-monospace, Consolas, monospace; font-size:.9em; background:var(--soft); padding:1px 5px; border-radius:4px; overflow-wrap:anywhere; }
+  .list { list-style:none; padding:0; }
+  .list li { border-top:1px solid var(--line); padding:18px 0; margin:0; }
+  .list a { font-weight:600; }
+  .next { border-top:1px solid var(--line); margin-top:48px; padding-top:20px; }
+</style>
+</head>
+<body>
+<main>
+<nav><a href="../">PowerCraft</a><a href="./">Blog</a></nav>
+<h1>Como salvar um projeto e levá-lo do Windows para a web</h1><p class="muted">O que cada Ctrl+S salva e o que vai no arquivo de exportação. Versão Alfa 2.</p><h2>Salvar</h2><p>Cada documento é salvo à parte. <b>Ctrl+S</b> salva o documento ativo: o unifilar, o TCC ou, no Component Editor, o projeto. Ao fechar, o programa pergunta pelo que ficou sem salvar.</p><h2>O que vai no arquivo exportado</h2><p>O arquivo <code>.dwdc</code> leva os componentes, os dados e os cenários do projeto. <b>No Alfa 2 ele não leva os unifilares nem os desenhos TCC.</b> Guarde a pasta original do projeto, e no destino crie um unifilar novo. <b>Component &gt; Existing...</b> coloca no desenho os componentes que já existem.</p><h2>Do Windows para a web</h2><ol><li>No Windows, abra o projeto e vá em <b>Project &gt; Export...</b></li><li>Em <b>Export to</b>, use <b>Browse...</b> e dê um nome terminado em <code>.dwdc</code>.</li><li>Clique em <b>Export</b>.</li><li>Na web, sem projeto aberto, vá em <b>Project &gt; Open...</b>, clique em <b>Upload...</b> e escolha o arquivo.</li></ol><figure><img src="../img/abrir-web.png" width="800" height="300" loading="lazy" alt="Upload na versão web"><figcaption>Upload na versão web</figcaption></figure><p>Um aviso pode aparecer dizendo que a biblioteca do projeto não foi encontrada. Ela aponta para uma pasta do computador de origem. Os dados dos componentes abrem normalmente.</p><h2>Da web para o Windows</h2><ol><li>Na web, vá em <b>Project &gt; Export...</b> e clique em <b>Download</b>.</li><li>Coloque o arquivo em uma pasta vazia.</li><li>No Windows, vá em <b>Project &gt; Open...</b> e escolha o arquivo.</li></ol><figure><img src="../img/exportar.png" width="800" height="400" loading="lazy" alt="Download na versão web"><figcaption>Download na versão web</figcaption></figure><p class="next"><a href="./">Todos os tutoriais</a></p>
+</main>
+</body>
+</html>
