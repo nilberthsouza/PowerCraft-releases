@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Como cadastrar os dados do transformador | PowerCraft</title>
+<meta name="description" content="Trafo de 230/13,8 kV, 10 % de impedância, resistor de neutro, tap e curva de dano.">
+<style>
+  :root { --bg:#fff; --fg:#1c1f23; --muted:#5b626b; --line:#dfe2e6; --soft:#f5f6f8; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#14161a; --fg:#e8eaed; --muted:#a2a9b3; --line:#2c3038; --soft:#1c1f25; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:17px/1.65 system-ui, "Segoe UI", sans-serif; }
+  main { max-width:780px; margin:0 auto; padding:24px 24px 64px; }
+  nav { display:flex; gap:20px; padding-bottom:32px; font-size:.95rem; }
+  h1 { font-size:2rem; line-height:1.2; margin:0 0 12px; }
+  h2 { font-size:1.25rem; margin:40px 0 12px; }
+  a { color:inherit; text-underline-offset:3px; }
+  .muted { color:var(--muted); }
+  li { margin-bottom:6px; }
+  figure { margin:24px 0; }
+  figure img { display:block; max-width:100%; height:auto; border:1px solid var(--line); border-radius:6px; }
+  figcaption { color:var(--muted); font-size:.92rem; margin-top:8px; }
+  table { border-collapse:collapse; width:100%; font-size:.95rem; }
+  th, td { border-bottom:1px solid var(--line); text-align:left; padding:8px 12px 8px 0; vertical-align:top; }
+  code { font-family:ui-monospace, Consolas, monospace; font-size:.9em; background:var(--soft); padding:1px 5px; border-radius:4px; overflow-wrap:anywhere; }
+  .list { list-style:none; padding:0; }
+  .list li { border-top:1px solid var(--line); padding:18px 0; margin:0; }
+  .list a { font-weight:600; }
+  .next { border-top:1px solid var(--line); margin-top:48px; padding-top:20px; }
+</style>
+</head>
+<body>
+<main>
+<nav><a href="../">PowerCraft</a><a href="./">Blog</a></nav>
+<h1>Como cadastrar os dados do transformador</h1><p class="muted">Trafo de 230/13,8 kV, 10 % de impedância, resistor de neutro, tap e curva de dano. Versão Alfa 6.</p>
+
+<p>Este post cadastra os transformadores de uma subestação de 230 kV com três transformadores de 40/50/60 MVA. TF1 e TF2 são gêmeos, 230/13,8 kV, delta e estrela aterrada por resistor. TF3 é estrela e estrela. Todos com 10 % de impedância. Os quatro posts desta série usam o mesmo projeto.</p>
+<p class="muted"><b>A CONFIRMAR</b> marca valor que o PowerCraft ainda não tem de fábrica ou que depende de dado seu. Os números deste exemplo são só para ilustrar e não são dados da CEMIG nem de fabricante.</p>
+<figure><img src="../img/sub-unifilar-subestacao.png" width="1456" height="723" loading="lazy" alt="O projeto: entrada da concessionária, barra comum de 230 kV, três transformadores, QD1 a QD3 e os disjuntores Tie"><figcaption>O projeto: entrada da concessionária, barra comum de 230 kV, três transformadores, QD1 a QD3 e os disjuntores Tie</figcaption></figure>
+<p>Cada disjuntor do projeto tem um relé em série e as seccionadoras estão nos dois lados dos disjuntores dos transformadores. As cargas de 4,16 kV e de 440 V não estão no desenho, veja o fim do post.</p>
+
+<h2>1. Abrir o editor</h2>
+<p>Dê duplo clique no símbolo do transformador no unifilar. O Component Editor abre com o transformador de 2 enrolamentos e a coluna da esquerda lista as subtelas: 2-Winding Transformer, Transformer Impedance, Automatic LTC, Damage Curve, Reliability Data e outras.</p>
+
+<h2>2. Dados da subtela 2-Winding Transformer</h2>
+<ol>
+<li><b>Nominal kVA</b>: <code>40000</code>.</li>
+<li><b>Connection (Primary)</b>: <code>Delta</code>. <b>Connection (Secondary)</b>: <code>WyeGround</code>.</li>
+<li><b>Rated Voltage Primary</b>: <code>230000</code>. <b>Rated Voltage Secondary</b>: <code>13800</code>. Bus Voltage Primary e Secondary receberam os mesmos valores, 230000 e 13800.</li>
+</ol>
+<figure><img src="../img/sub-transformador-dados.png" width="1456" height="723" loading="lazy" alt="Subtela 2-Winding Transformer do TF1"><figcaption>Subtela 2-Winding Transformer do TF1</figcaption></figure>
+<p>O PowerCraft calcula a corrente de plena carga: 100,4 A no primário e 1673,5 A no secundário.</p>
+
+<h2>3. Impedância de 10 %</h2>
+<p>Na subtela Transformer Impedance, o exemplo usa Positive %R <code>0,50</code> e Positive %X <code>9,987</code>, o que dá 10 % com X/R de cerca de 20. A relação X/R é um valor ilustrativo <b>A CONFIRMAR</b> com a folha de dados do transformador. Zero %R e Zero %X recebem o mesmo valor.</p>
+<p>Para a estrela aterrada por resistor, preencha <b>Secondary R (Ohms)</b> na caixa Neutral Impedance. O exemplo usa 19,9 ohms, valor ilustrativo <b>A CONFIRMAR</b>. A caixa tem também um botão Calc..., que não usei.</p>
+<figure><img src="../img/sub-transformador-impedancia.png" width="1456" height="723" loading="lazy" alt="Subtela Transformer Impedance com o resistor de neutro no secundário"><figcaption>Subtela Transformer Impedance com o resistor de neutro no secundário</figcaption></figure>
+<p>Os botões da caixa Calculate from (% Z and X/R, Per Unit, %Z and R%, %Z and kWLoss) recalculam a impedância a partir de outros dados.</p>
+
+<h2>4. Comutador de tap</h2>
+<figure><img src="../img/sub-transformador-ltc.png" width="1456" height="723" loading="lazy" alt="Subtela Automatic LTC"><figcaption>Subtela Automatic LTC</figcaption></figure>
+<p>O comutador fica na subtela Automatic LTC. O combo <b>Movable Tap Bus</b> escolhe entre Fix Tap, From Bus e To Bus. Os limites são Max. Tap, Min Tap e Step Size, em porcentagem.</p>
+
+<h2>5. Curva de dano</h2>
+<figure><img src="../img/sub-transformador-dano.png" width="1456" height="723" loading="lazy" alt="Subtela Damage Curve"><figcaption>Subtela Damage Curve</figcaption></figure>
+<p>A subtela Damage Curve guarda a norma (ANSI C57.109 por padrão), %Z e X/R vindos da impedância, o tipo de curva (ThreePhase, Unbalanced ou Both), a opção Frequent Fault Curve e o ponto de inrush (12 pu por 0,1 s).</p>
+
+<h2>O que o PowerCraft ainda não tem</h2>
+<ul>
+<li><b>Número de posições de tap</b> (32 no TF1 e TF2, 16 no TF3): não existe esse campo. A LTC trabalha com tap máximo, mínimo e passo em porcentagem. Cadastrar 32 posições exige converter para esses três números e a faixa e o passo reais são <b>A CONFIRMAR</b> com a placa do transformador.</li>
+<li><b>ONAN, ONAF e ONAF2</b> (40, 50 e 60 MVA): só existe um kVA nominal. O exemplo usa 40000 kVA (ONAN). Os estágios de 50 e 60 MVA não têm campo.</li>
+<li><b>TC e TP de bucha</b>: não existem como componente. A relação de TC do relé fica nas Settings do relé (post 3).</li>
+<li><b>TF3 estrela e estrela</b>: o exemplo usa as duas pontas aterradas. A forma de aterramento é <b>A CONFIRMAR</b>.</li>
+<li>Os ramais de 4,16 kV e de 440 V não foram modelados. Os transformadores que alimentam essas cargas e a potência das cargas não foram informados, por isso ficam <b>A CONFIRMAR</b>.</li>
+</ul>
+
+<p class="next">Próximo: <a href="disjuntor-dados.html">Como cadastrar os dados do disjuntor</a></p>
+</main>
+</body>
+</html>

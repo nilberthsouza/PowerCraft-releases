@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Como rodar o curto-circuito e usar o coordenograma | PowerCraft</title>
+<meta name="description" content="Estudo de curto-circuito da subestação e o que a TCC desenha hoje.">
+<style>
+  :root { --bg:#fff; --fg:#1c1f23; --muted:#5b626b; --line:#dfe2e6; --soft:#f5f6f8; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#14161a; --fg:#e8eaed; --muted:#a2a9b3; --line:#2c3038; --soft:#1c1f25; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:17px/1.65 system-ui, "Segoe UI", sans-serif; }
+  main { max-width:780px; margin:0 auto; padding:24px 24px 64px; }
+  nav { display:flex; gap:20px; padding-bottom:32px; font-size:.95rem; }
+  h1 { font-size:2rem; line-height:1.2; margin:0 0 12px; }
+  h2 { font-size:1.25rem; margin:40px 0 12px; }
+  a { color:inherit; text-underline-offset:3px; }
+  .muted { color:var(--muted); }
+  li { margin-bottom:6px; }
+  figure { margin:24px 0; }
+  figure img { display:block; max-width:100%; height:auto; border:1px solid var(--line); border-radius:6px; }
+  figcaption { color:var(--muted); font-size:.92rem; margin-top:8px; }
+  table { border-collapse:collapse; width:100%; font-size:.95rem; }
+  th, td { border-bottom:1px solid var(--line); text-align:left; padding:8px 12px 8px 0; vertical-align:top; }
+  code { font-family:ui-monospace, Consolas, monospace; font-size:.9em; background:var(--soft); padding:1px 5px; border-radius:4px; overflow-wrap:anywhere; }
+  .list { list-style:none; padding:0; }
+  .list li { border-top:1px solid var(--line); padding:18px 0; margin:0; }
+  .list a { font-weight:600; }
+  .next { border-top:1px solid var(--line); margin-top:48px; padding-top:20px; }
+</style>
+</head>
+<body>
+<main>
+<nav><a href="../">PowerCraft</a><a href="./">Blog</a></nav>
+<h1>Como rodar o curto-circuito e usar o coordenograma</h1><p class="muted">Estudo de curto-circuito da subestação e o que a TCC desenha hoje. Versão Alfa 6.</p>
+
+<p>Este post roda o curto-circuito no projeto da subestação e abre o coordenograma (TCC). A curva de dano do transformador, a curva de rotor bloqueado e a partida dos motores não aparecem na TCC desta versão. O post diz o que a tela mostra de fato.</p>
+<p class="muted"><b>A CONFIRMAR</b> marca valor que o PowerCraft ainda não tem de fábrica ou que depende de dado seu. Os números deste exemplo são só para ilustrar e não são dados da CEMIG nem de fabricante.</p>
+<p>O nível de curto-circuito da CEMIG no ponto de entrada é <b>A CONFIRMAR</b>. O exemplo usa 5000 MVA trifásicos, valor ilustrativo.</p>
+
+<h2>1. Setup do estudo</h2>
+<p>Com o projeto aberto, use <b>Run > Balanced Systems Studies</b> (Ctrl+A). Marque SC e clique em Setup.... Escolha o método (Comprehensive, ANSI ou IEC 60909), as faltas (3PH, SLG, LL e LLG) e a base. O exemplo usa Comprehensive, 3PH e SLG, base 100 MVA, com a contribuição dos motores de indução.</p>
+<figure><img src="../img/sub-sc-setup.png" width="1456" height="723" loading="lazy" alt="Short Circuit Study Setup"><figcaption>Short Circuit Study Setup</figcaption></figure>
+<p>Antes de rodar, o estudo exige que o Utility tenha capacidade de curto-circuito e que todo cabo tenha comprimento. Quando falta, a janela Study Messages mostra o código, por exemplo PWC-SC-004 (Utility sem capacidade) e PWC-SC-003 (cabo sem comprimento). Os avisos PWC-INP-001 (Data State Incomplete) não impedem o cálculo.</p>
+
+<h2>2. Resultado</h2>
+<p>Run grava o relatório <code>sc.rpt</code> e mostra na tela.</p>
+<figure><img src="../img/sub-curto-circuito-relatorio.png" width="1456" height="723" loading="lazy" alt="Relatório sc.rpt do projeto da subestação"><figcaption>Relatório sc.rpt do projeto da subestação</figcaption></figure>
+<table>
+<tr><th>Barra</th><th>3PH (A)</th><th>X/R</th><th>SLG (A)</th></tr>
+<tr><td>BARRA 230 COMUM</td><td>12551,1</td><td>8,00</td><td>47,9</td></tr>
+<tr><td>QD1 13,8 kV</td><td>40447,3</td><td>14,52</td><td>799,5</td></tr>
+<tr><td>QD2 13,8 kV</td><td>40483,0</td><td>15,10</td><td>799,5</td></tr>
+<tr><td>QD3 13,8 kV</td><td>40447,3</td><td>14,52</td><td>799,4</td></tr>
+</table>
+<p><b>Leia com cuidado.</b> Os números não foram validados por cálculo manual nem por caso de referência. O SLG de 230 kV é pequeno porque a contribuição de terra do Utility ficou no padrão. O SLG de cerca de 800 A é igual nos três QDs, inclusive no QD3, que vem do TF3 com neutro aterrado sem resistor. Eu não consegui explicar isso e o valor é <b>A CONFIRMAR</b> antes de qualquer uso. Os Ties foram tratados como fechados e o relatório avisa que fatores de multiplicação ANSI e correntes de interrupção do IEC 60909 não estão incluídos.</p>
+<p>Também rodei o Load Flow da rede: 3600 kW no QD1 e 5400 kW no QD3 (os moinhos), tensão de 0,996 pu nos QDs.</p>
+<figure><img src="../img/sub-load-flow-subestacao.png" width="1456" height="723" loading="lazy" alt="Relatório lf.rpt do projeto da subestação"><figcaption>Relatório lf.rpt do projeto da subestação</figcaption></figure>
+
+<h2>3. Plotar no coordenograma</h2>
+<p>Selecione o relé no unifilar e use o botão direito, Go To/ Find, Go To TCC Drawing, depois New. A janela TCC lista os dispositivos do desenho à esquerda e o combo Add device acrescenta outros. Na legenda, cada relé aparece com as suas curvas 50 e 51. O rodapé informa a tensão de referência, 13800 V.</p>
+<figure><img src="../img/sub-tcc-reles.png" width="1456" height="723" loading="lazy" alt="TCC com os relés RELE TF1 13,8 e RELE TF3 13,8 (curvas iguais porque têm o mesmo ajuste)"><figcaption>TCC com os relés RELE TF1 13,8 e RELE TF3 13,8 (curvas iguais porque têm o mesmo ajuste)</figcaption></figure>
+
+<h2>O que a TCC ainda não faz</h2>
+<ul>
+<li><b>Curva de dano do transformador</b>: os dados estão no editor do transformador (post 1), mas o combo Add device lista só dispositivos de proteção. Transformador não entra na TCC.</li>
+<li><b>Curva de rotor bloqueado e partida de motor</b>: o editor do motor de indução tem a subtela TCC Starting Curve, mas a TCC não plota. Os moinhos deste projeto estão como carga geral, sem esses dados.</li>
+<li><b>Linha de corrente de curto-circuito</b> sobre as curvas: não há.</li>
+<li>Curvas de <b>27 e 59</b>: não existem.</li>
+<li>Estudos HIWAVE, TMS e ISIM: ainda não foram implementados.</li>
+</ul>
+
+
+</main>
+</body>
+</html>
