@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PowerCraft: análise de sistemas de potência</title>
-<meta name="description" content="Unifilar, Load Flow e curvas tempo-corrente em um aplicativo escrito em Rust. Download do Alfa 2.">
+<meta name="description" content="Unifilar, Load Flow e curvas tempo-corrente em um aplicativo escrito em Rust. Download do Alfa 3.">
 <style>
   :root { --bg:#fff; --fg:#1c1f23; --muted:#5b626b; --line:#dfe2e6; --soft:#f5f6f8; }
   @media (prefers-color-scheme: dark) {
@@ -36,10 +36,10 @@
   <header>
     <h1>PowerCraft</h1>
     <p>Análise de sistemas de potência: unifilar, editor de componentes, Load Flow e curvas tempo-corrente. Escrito em Rust, roda no Windows e no navegador.</p>
-    <p class="muted">Versão Alfa 2. Os resultados ainda não foram validados contra casos de referência e a biblioteca de dispositivos é provisória. Não use em estudo ou projeto real.</p>
+    <p class="muted">Versão Alfa 3. Os resultados ainda não foram validados contra casos de referência e a biblioteca de dispositivos é provisória. Não use em estudo ou projeto real.</p>
     <div class="actions">
-      <a class="button primary" href="https://github.com/nilberthsouza/PowerCraft-releases/releases/download/alfa-2/PowerCraft-alfa2-windows-x64.zip">Baixar para Windows</a>
-      <a class="button" href="https://github.com/nilberthsouza/PowerCraft-releases/releases/download/alfa-2/PowerCraft-alfa2-web.zip">Baixar versão web</a>
+      <a class="button primary" href="https://github.com/nilberthsouza/PowerCraft-releases/releases/download/alfa-3/PowerCraft-alfa3-windows-x64.zip">Baixar para Windows</a>
+      <a class="button" href="https://github.com/nilberthsouza/PowerCraft-releases/releases/download/alfa-3/PowerCraft-alfa3-web.zip">Baixar versão web</a>
       <a class="button" href="https://github.com/nilberthsouza/PowerCraft-releases/releases">Todas as versões</a>
       <a class="button" href="blog/">Blog com tutoriais</a>
     </div>
@@ -66,12 +66,23 @@
     </figure>
   </div>
 
-  <h2>O que dá para fazer no Alfa 2</h2>
+  <h2>O que dá para fazer no Alfa 3</h2>
   <ul>
-    <li>Criar um projeto e montar o unifilar com concessionária, barra, transformador, cabo, relé, disjuntor, motor e carga.</li>
-    <li>Preencher os dados de cada componente e rodar o Load Flow.</li>
-    <li>Abrir a curva do dispositivo pelo botão direito e ajustar a proteção.</li>
-    <li>Salvar e reabrir o projeto, e levar os dados entre a versão nativa e a web. Unifilares e curvas ainda não vão junto.</li>
+    <li>Criar um projeto e montar o unifilar com concessionária, barra, transformador, cabo, relé, disjuntor, fusível, motor, carga e medidor.</li>
+    <li>Editar o desenho: alinhar e distribuir, copiar e colar entre unifilares, textblocks e anotações, guias de página, Datablock no canvas e cores por estado dos dados.</li>
+    <li>Escolher o símbolo ANSI ou IEC de cada componente, com modelos de símbolos em Templates.</li>
+    <li>Usar as 12 barras de ferramentas, que podem ser acopladas, soltas e reordenadas.</li>
+    <li>Preencher os dados no Component Editor, com Per Unit e Calc do transformador, matriz Z do cabo, Damage Curve, tabela harmônica da concessionária e Load Schedule.</li>
+    <li>Rodar o Load Flow, abrir a curva do dispositivo pelo botão direito e ajustar a proteção.</li>
+    <li>Importar, mesclar, comprimir e fazer backup da biblioteca pelo menu Project.</li>
+    <li>Salvar e reabrir o projeto, e levar os dados entre a versão nativa e a web. O arquivo de troca agora leva os unifilares e os desenhos TCC.</li>
+  </ul>
+
+  <h2>Mudanças desde o Alfa 2</h2>
+  <ul>
+    <li>Document &gt; Save As funciona no Component Editor.</li>
+    <li>Destruir um componente vale só para o conjunto de dados ativo.</li>
+    <li>Ctrl+A abre o setup dos estudos também com o cursor num campo de texto.</li>
   </ul>
 
   <h2>Como rodar</h2>
